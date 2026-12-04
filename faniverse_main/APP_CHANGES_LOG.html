@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faniverse App — Changes Log</title>
+<style>
+  @page {
+    margin: 2cm;
+    @bottom-center {
+      content: "Faniverse App — Changes Log — Page " counter(page) " of " counter(pages);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 9pt;
+      color: #666;
+    }
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #222;
+    max-width: 100%;
+  }
+  h1 {
+    font-size: 24pt;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #1a1a1e;
+  }
+  blockquote {
+    font-size: 10pt;
+    font-style: italic;
+    color: #555;
+    border-left: 3px solid #ddd;
+    padding-left: 12px;
+    margin: 16px 0;
+  }
+  h2 {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: #1a1a1e;
+    border-bottom: 2px solid #7c5cff;
+    padding-bottom: 4px;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    color: #2a2348;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #7c5cff;
+    color: white;
+    text-align: left;
+    padding: 8px;
+    border: 1px solid #7c5cff;
+  }
+  td {
+    padding: 7px 8px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #f6f5ff;
+  }
+  .status {
+    font-weight: bold;
+  }
+  .status.Added {
+    color: #2e7d32;
+  }
+  .status.Alterre, .status.Altered {
+    color: #7c5cff;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 24px 0;
+  }
+  code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 9pt;
+    background: #f0f0f0;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .summary-table td:first-child {
+    font-weight: bold;
+    color: #2a2348;
+  }
+  @media print {
+    body {
+      font-size: 10.5pt;
+    }
+    h2 {
+      page-break-after: avoid;
+    }
+    table {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Faniverse App — Complete File Inventory</h1>
+
+<blockquote>
+Every file and folder listed below was <strong>added to or altered from</strong> what <code>flutter create faniverse_main</code> generates.  
+The standard Flutter scaffold provides <code>lib/main.dart</code>, <code>test/widget_test.dart</code>, platform directories with default configs, <code>pubspec.yaml</code> (minimal), <code>analysis_options.yaml</code>, <code>.gitignore</code>, <code>.metadata</code>, <code>README.md</code>, and IDE files.  
+<strong>Everything below is custom Faniverse work.</strong>
+</blockquote>
+
+<hr class="section-divider">
+
+<h2>1. External Dependencies (added to <code>pubspec.yaml</code>)</h2>
+
+<p>These packages are <strong>not</strong> part of the default Flutter SDK and were added for FaniVerse:</p>
+
+<table>
+<tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+<tr><td>firebase_core</td><td>^4.15.0</td><td>Firebase initialization</td></tr>
+<tr><td>firebase_auth</td><td>^6.7.0</td><td>User authentication (email/password, Google)</td></tr>
+<tr><td>cloud_firestore</td><td>^6.10.0</td><td>Firestore real-time database</td></tr>
+<tr><td>firebase_ai</td><td>^4.0.0</td><td>Firebase AI / Gemini chatbot integration</td></tr>
+<tr><td>firebase_app_check</td><td>^0.4.8</td><td>App attestation &amp; anti-abuse</td></tr>
+<tr><td>firebase_messaging</td><td>^16.7.0</td><td>Push notifications via FCM</td></tr>
+<tr><td>http</td><td>^1.6.0</td><td>HTTP client (TVmaze API, Cloudinary uploads)</td></tr>
+<tr><td>dio</td><td>^5.9.0</td><td>Advanced HTTP client</td></tr>
+<tr><td>cached_network_image</td><td>^3.4.1</td><td>Remote image loading with disk cache</td></tr>
+<tr><td>image_picker</td><td>^1.2.2</td><td>Camera / gallery image &amp; video selection</td></tr>
+<tr><td>file_picker</td><td>^8.1.7</td><td>File browser (audio files)</td></tr>
+<tr><td>cloudinary_public</td><td>^0.23.1</td><td>Cloudinary Dart SDK (present as dependency)</td></tr>
+<tr><td>video_player</td><td>^2.9.2</td><td>Video playback with controls</td></tr>
+<tr><td>visibility_detector</td><td>^0.4.0</td><td>Auto-play videos only when ≥ 90 % on screen</td></tr>
+<tr><td>flutter_svg</td><td>^2.3.0</td><td>SVG rendering for category &amp; onboarding art</td></tr>
+<tr><td>sqflite</td><td>^2.4.1</td><td>SQLite offline content cache</td></tr>
+<tr><td>sqflite_common_ffi_web</td><td>^1.0.0</td><td>SQLite web (WASM) support</td></tr>
+<tr><td>path</td><td>^1.9.0</td><td>Path utilities</td></tr>
+<tr><td>path_provider</td><td>^2.1.5</td><td>Platform file-system paths</td></tr>
+<tr><td>connectivity_plus</td><td>^6.1.0</td><td>Online/offline signal detection</td></tr>
+<tr><td>shared_preferences</td><td>^2.5.5</td><td>Local key-value storage (onboarding flags)</td></tr>
+<tr><td>image</td><td>^4.10.1</td><td>Image processing (wallpapers)</td></tr>
+<tr><td>flutter_launcher_icons</td><td>^0.14.4</td><td>(dev) Auto-generates launcher icons for all platforms</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>2. Root-Level Files (added / altered)</h2>
+
+<table>
+<tr><th>File</th><th>Status</th><th>Purpose</th></tr>
+<tr><td>pubspec.yaml</td><td class="status Alterre">Altered</td><td>Added all dependencies above, asset registrations, and flutter_launcher_icons config</td></tr>
+<tr><td>pubspec.lock</td><td class="status Alterre">Altered</td><td>Auto-generated lock file reflecting added dependencies</td></tr>
+<tr><td>analysis_options.yaml</td><td class="status Alterre">Altered</td><td>Custom lint rules for the project</td></tr>
+<tr><td>README.md</td><td class="status Alterre">Altered</td><td>FaniVerse-specific project documentation</td></tr>
+<tr><td>APP_CHANGES_LOG.md</td><td class="status Added">Added</td><td>This file — complete inventory of changes</td></tr>
+<tr><td>.firebaserc</td><td class="status Added">Added</td><td>Firebase project alias configuration</td></tr>
+<tr><td>firebase.json</td><td class="status Added">Added</td><td>Firebase Hosting / Firestore emulator config</td></tr>
+<tr><td>firestore.rules</td><td class="status Added">Added</td><td>Firestore security rules</td></tr>
+<tr><td>firestore.indexes.json</td><td class="status Added">Added</td><td>Firestore composite index definitions</td></tr>
+<tr><td>package.json</td><td class="status Added">Added</td><td>npm config for Node.js seed/tool scripts</td></tr>
+<tr><td>package-lock.json</td><td class="status Added">Added</td><td>npm lock file</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>3. Dart Source — lib/ (90 files added/altered)</h2>
+
+<h3>3.1 App Entry Point</h3>
+<table>
+<tr><th>File</th><th>Status</th></tr>
+<tr><td>lib/main.dart</td><td>Altered — Firebase init, routing, theme, auth gate</td></tr>
+<tr><td>lib/firebase_options.dart</td><td>Added — FlutterFire CLI-generated platform config</td></tr>
+</table>
+
+<h3>3.2 Core (lib/core/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>core/appearance_controller.dart</td><td>Theme/appearance state management</td></tr>
+<tr><td>core/media_playback.dart</td><td>Media playback coordination</td></tr>
+<tr><td>core/result.dart</td><td>Generic Result type for error handling</td></tr>
+<tr><td>core/wallpaper_host.dart</td><td>Wallpaper rendering host widget</td></tr>
+<tr><td>core/wallpaper_layer.dart</td><td>Wallpaper compositing layer</td></tr>
+<tr><td>core/constants/app_colors.dart</td><td>App color palette constants</td></tr>
+<tr><td>core/constants/app_roles.dart</td><td>User role constants (admin, creator, fan)</td></tr>
+<tr><td>core/constants/app_strings.dart</td><td>UI string constants</td></tr>
+<tr><td>core/constants/categories.dart</td><td>Fandom category catalog definitions</td></tr>
+<tr><td>core/constants/cloudinary_config.dart</td><td>Cloudinary cloud configuration</td></tr>
+<tr><td>core/theme/app_theme.dart</td><td>Material theme data for light/dark modes</td></tr>
+<tr><td>core/wallpaper/anchors.dart</td><td>Wallpaper anchor-point system</td></tr>
+<tr><td>core/wallpaper/image_utils.dart</td><td>Image loading/processing utilities</td></tr>
+<tr><td>core/wallpaper/wallpaper.dart</td><td>Wallpaper model</td></tr>
+<tr><td>core/wallpaper/wallpaper_painter.dart</td><td>Custom painter for wallpaper rendering</td></tr>
+</table>
+
+<h3>3.3 Models (lib/models/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>models/app_notification.dart</td><td>Notification data model</td></tr>
+<tr><td>models/category.dart</td><td>Category data model</td></tr>
+<tr><td>models/community.dart</td><td>Community/group data model</td></tr>
+<tr><td>models/content_item.dart</td><td>Content post data model (text, image, video, audio)</td></tr>
+<tr><td>models/content_media.dart</td><td>Media attachment model</td></tr>
+<tr><td>models/fan_badge.dart</td><td>Fan badge/achievement model</td></tr>
+<tr><td>models/user_listing.dart</td><td>Marketplace listing model</td></tr>
+<tr><td>models/user_model.dart</td><td>User profile data model</td></tr>
+</table>
+
+<h3>3.4 Screens (lib/screens/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>screens/badge_picker_screen.dart</td><td>Badge selection UI</td></tr>
+<tr><td>screens/cart_screen.dart</td><td>Shopping cart</td></tr>
+<tr><td>screens/category_selection_screen.dart</td><td>Fandom category picker (onboarding + settings)</td></tr>
+<tr><td>screens/communities_screen.dart</td><td>Community listing/discovery</td></tr>
+<tr><td>screens/community_detail_screen.dart</td><td>Single community view with posts</td></tr>
+<tr><td>screens/content_detail_screen.dart</td><td>Full content post view</td></tr>
+<tr><td>screens/create_community_screen.dart</td><td>Community creation form</td></tr>
+<tr><td>screens/create_content_screen.dart</td><td>Content post creation (text/image/video/audio)</td></tr>
+<tr><td>screens/edit_categories_screen.dart</td><td>Edit followed categories</td></tr>
+<tr><td>screens/events_screen.dart</td><td>Events listing</td></tr>
+<tr><td>screens/event_detail_screen.dart</td><td>Single event detail</td></tr>
+<tr><td>screens/explore_screen.dart</td><td>Discovery/explore feed</td></tr>
+<tr><td>screens/help_screen.dart</td><td>Help &amp; FAQ</td></tr>
+<tr><td>screens/home_screen.dart</td><td>Main home feed with recommendations &amp; AI chatbot</td></tr>
+<tr><td>screens/listing_editor.dart</td><td>Marketplace listing editor</td></tr>
+<tr><td>screens/login_screen.dart</td><td>Login</td></tr>
+<tr><td>screens/notifications_screen.dart</td><td>Notifications center</td></tr>
+<tr><td>screens/onboarding_screen.dart</td><td>First-launch onboarding flow</td></tr>
+<tr><td>screens/product_detail_screen.dart</td><td>Marketplace product detail</td></tr>
+<tr><td>screens/profile_screen.dart</td><td>User profile &amp; settings</td></tr>
+<tr><td>screens/register_screen.dart</td><td>Registration</td></tr>
+<tr><td>screens/shop_screen.dart</td><td>Marketplace / shop</td></tr>
+<tr><td>screens/user_profile_screen.dart</td><td>Public profile view of another user</td></tr>
+<tr><td>screens/wallpaper_settings_screen.dart</td><td>Wallpaper customization</td></tr>
+</table>
+
+<h3>3.5 Admin Screens (lib/screens/admin/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>screens/admin/admin_categories_screen.dart</td><td>Admin category management</td></tr>
+<tr><td>screens/admin/admin_content_screen.dart</td><td>Admin content moderation</td></tr>
+<tr><td>screens/admin/admin_dashboard_screen.dart</td><td>Admin dashboard overview</td></tr>
+<tr><td>screens/admin/admin_events_screen.dart</td><td>Admin event management</td></tr>
+<tr><td>screens/admin/admin_forms.dart</td><td>Shared admin form components</td></tr>
+<tr><td>screens/admin/admin_products_screen.dart</td><td>Admin product management</td></tr>
+<tr><td>screens/admin/admin_users_screen.dart</td><td>Admin user management</td></tr>
+</table>
+
+<h3>3.6 Services (lib/services/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>services/admin_service.dart</td><td>Admin CRUD operations (Firestore)</td></tr>
+<tr><td>services/ai_service.dart</td><td>Gemini AI chatbot service</td></tr>
+<tr><td>services/auth_service.dart</td><td>Firebase Authentication wrapper</td></tr>
+<tr><td>services/badge_service.dart</td><td>Fan badge award/query service</td></tr>
+<tr><td>services/cart_service.dart</td><td>Shopping cart state management</td></tr>
+<tr><td>services/catalog_filters.dart</td><td>Product catalog filtering logic</td></tr>
+<tr><td>services/category_service.dart</td><td>Category CRUD &amp; subscription</td></tr>
+<tr><td>services/cloudinary_config.dart</td><td>Cloudinary config reader</td></tr>
+<tr><td>services/cloudinary_service.dart</td><td>Cloudinary REST upload service</td></tr>
+<tr><td>services/community_service.dart</td><td>Community CRUD &amp; membership</td></tr>
+<tr><td>services/engagement_service.dart</td><td>Likes, saves, comments engagement</td></tr>
+<tr><td>services/feed_service.dart</td><td>Content feed fetching &amp; sorting</td></tr>
+<tr><td>services/local_cache.dart</td><td>SQLite offline cache service</td></tr>
+<tr><td>services/media_upload_service.dart</td><td>Multi-media upload orchestrator</td></tr>
+<tr><td>services/notification_service.dart</td><td>Notification CRUD &amp; FCM</td></tr>
+<tr><td>services/onboarding_preferences.dart</td><td>Onboarding state (skip, 1-week timer)</td></tr>
+<tr><td>services/recommendation_service.dart</td><td>Content recommendation engine</td></tr>
+<tr><td>services/search_service.dart</td><td>Full-text search across collections</td></tr>
+<tr><td>services/user_directory_service.dart</td><td>User directory / follow system</td></tr>
+</table>
+
+<h3>3.7 Widgets (lib/widgets/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>widgets/app_video_player.dart</td><td>Video player with visibility-based auto-play</td></tr>
+<tr><td>widgets/bottom_navigation_bar.dart</td><td>Bottom nav bar</td></tr>
+<tr><td>widgets/category_art.dart</td><td>Category SVG illustration widget</td></tr>
+<tr><td>widgets/content_thumbnail.dart</td><td>Content post thumbnail card</td></tr>
+<tr><td>widgets/creator_chip.dart</td><td>Creator attribution chip</td></tr>
+<tr><td>widgets/fan_badge_chip.dart</td><td>Fan badge display chip</td></tr>
+<tr><td>widgets/feature_list_screen.dart</td><td>Feature list layout</td></tr>
+<tr><td>widgets/fv_list_card.dart</td><td>FaniVerse generic list card</td></tr>
+<tr><td>widgets/fv_screen.dart</td><td>FaniVerse base screen scaffold</td></tr>
+<tr><td>widgets/greeting.dart</td><td>Time-of-day greeting widget</td></tr>
+<tr><td>widgets/media_slideshow.dart</td><td>Multi-image slideshow</td></tr>
+<tr><td>widgets/media_tray.dart</td><td>Media attachment tray</td></tr>
+<tr><td>widgets/media_upload_tile.dart</td><td>Upload progress tile</td></tr>
+<tr><td>widgets/offline_banner.dart</td><td>Offline status banner</td></tr>
+<tr><td>widgets/product_filter_sheet.dart</td><td>Product filter bottom sheet</td></tr>
+<tr><td>widgets/user_avatar.dart</td><td>User avatar with badge</td></tr>
+<tr><td>widgets/user_listings.dart</td><td>User marketplace listings widget</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>4. Assets (assets/) — All Added</h2>
+
+<h3>4.1 Branding (assets/branding/)</h3>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>app_icon.png</td><td>App launcher icon (source image)</td></tr>
+<tr><td>app_icon_foreground.png</td><td>Adaptive icon foreground layer</td></tr>
+<tr><td>app_icon_maskable.png</td><td>Maskable PWA icon</td></tr>
+<tr><td>app_icon_source.png</td><td>Original source artwork</td></tr>
+</table>
+
+<h3>4.2 Category Illustrations (assets/categories/)</h3>
+<table>
+<tr><th>File</th></tr>
+<tr><td>anime.svg</td></tr>
+<tr><td>books.svg</td></tr>
+<tr><td>comics.svg</td></tr>
+<tr><td>donghua.svg</td></tr>
+<tr><td>e-sports.svg</td></tr>
+<tr><td>gaming.svg</td></tr>
+<tr><td>manga.svg</td></tr>
+<tr><td>manhua.svg</td></tr>
+<tr><td>manhwa.svg</td></tr>
+<tr><td>movies.svg</td></tr>
+<tr><td>music.svg</td></tr>
+</table>
+
+<h3>4.3 Onboarding Illustrations (assets/onboarding/)</h3>
+<table>
+<tr><th>File</th></tr>
+<tr><td>discover.svg</td></tr>
+<tr><td>events.svg</td></tr>
+<tr><td>shop.svg</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>5. Tests (test/) — Added</h2>
+
+<p>All tests below are <strong>new</strong>. Only <code>widget_test.dart</code> existed in the base project (and was altered).</p>
+
+<table>
+<tr><th>File</th><th>Tests</th></tr>
+<tr><td>test/widget_test.dart</td><td>Altered — Updated for FaniVerse app</td></tr>
+<tr><td>test/admin_roles_test.dart</td><td>Admin role assignment &amp; permission tests</td></tr>
+<tr><td>test/catalog_test.dart</td><td>Product catalog filtering tests</td></tr>
+<tr><td>test/cloudinary_service_test.dart</td><td>Cloudinary upload service tests</td></tr>
+<tr><td>test/community_test.dart</td><td>Community model &amp; service tests</td></tr>
+<tr><td>test/content_item_test.dart</td><td>ContentItem model serialization tests</td></tr>
+<tr><td>test/content_media_test.dart</td><td>ContentMedia model tests</td></tr>
+<tr><td>test/fan_badge_test.dart</td><td>Fan badge model tests</td></tr>
+<tr><td>test/feed_sorter_test.dart</td><td>Feed sorting algorithm tests</td></tr>
+<tr><td>test/media_and_cache_test.dart</td><td>Media upload &amp; local cache tests</td></tr>
+<tr><td>test/notification_model_test.dart</td><td>Notification model tests</td></tr>
+<tr><td>test/onboarding_preferences_test.dart</td><td>Onboarding preferences tests</td></tr>
+<tr><td>test/onboarding_screen_test.dart</td><td>Onboarding screen widget tests</td></tr>
+<tr><td>test/search_service_test.dart</td><td>Search service tests</td></tr>
+<tr><td>test/user_directory_test.dart</td><td>User directory / follow system tests</td></tr>
+<tr><td>test/wallpaper_settings_screen_test.dart</td><td>Wallpaper settings screen tests</td></tr>
+<tr><td>test/wallpaper_test.dart</td><td>Wallpaper model &amp; painter tests</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>6. Android Platform (android/) — Altered Files</h2>
+
+<p>These files were modified from the default Flutter Android scaffold:</p>
+
+<table>
+<tr><th>File</th><th>Changes</th></tr>
+<tr><td>android/app/build.gradle.kts</td><td>Added Firebase plugin, set applicationId, minSdk, targetSdk, signing config</td></tr>
+<tr><td>android/build.gradle.kts</td><td>Added Google Services &amp; Firebase Crashlytics classpath</td></tr>
+<tr><td>android/settings.gradle.kts</td><td>Added Google Services plugin resolution</td></tr>
+<tr><td>android/gradle.properties</td><td>Custom Gradle properties</td></tr>
+<tr><td>android/app/google-services.json</td><td>Added — Firebase project config</td></tr>
+<tr><td>android/app/src/main/AndroidManifest.xml</td><td>Added internet permission, FCM metadata, app name, deep links</td></tr>
+<tr><td>android/app/src/main/res/values/colors.xml</td><td>Added — Custom adaptive icon background color</td></tr>
+<tr><td>android/app/src/main/res/values/styles.xml</td><td>Modified launch theme &amp; status bar color</td></tr>
+<tr><td>android/app/src/main/res/values-night/styles.xml</td><td>Modified dark theme styles</td></tr>
+<tr><td>android/app/src/main/res/mipmap-*/ic_launcher.png</td><td>Replaced — Custom FaniVerse launcher icons (5 densities)</td></tr>
+<tr><td>android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml</td><td>Added — Adaptive icon definition</td></tr>
+<tr><td>android/app/src/main/res/drawable-*/ic_launcher_foreground.png</td><td>Added — Adaptive icon foreground (5 densities)</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>7. Web Platform (web/) — Altered Files</h2>
+
+<table>
+<tr><th>File</th><th>Changes</th></tr>
+<tr><td>web/index.html</td><td>Modified title, theme color, Firebase SDK scripts, SQflite worker init</td></tr>
+<tr><td>web/manifest.json</td><td>Updated app name, theme color, icons</td></tr>
+<tr><td>web/favicon.png</td><td>Replaced — Custom FaniVerse favicon</td></tr>
+<tr><td>web/icons/Icon-192.png</td><td>Replaced — Custom FaniVerse icon</td></tr>
+<tr><td>web/icons/Icon-512.png</td><td>Replaced — Custom FaniVerse icon</td></tr>
+<tr><td>web/icons/Icon-maskable-192.png</td><td>Replaced — Custom maskable icon</td></tr>
+<tr><td>web/icons/Icon-maskable-512.png</td><td>Replaced — Custom maskable icon</td></tr>
+<tr><td>web/sqflite_sw.js</td><td>Added — SQflite service worker for web SQLite</td></tr>
+<tr><td>web/sqlite3.wasm</td><td>Added — SQLite3 WASM binary for offline cache</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>8. Seed Data Scripts (seed/) — All Added</h2>
+
+<p>Node.js scripts for populating Firestore with test data:</p>
+
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>seed/.env</td><td>Environment variables (Firebase credentials)</td></tr>
+<tr><td>seed/.env.example</td><td>Template for .env</td></tr>
+<tr><td>seed/generate.mjs</td><td>Generates seed data JSON files</td></tr>
+<tr><td>seed/upload.mjs</td><td>Uploads seed data to Firestore</td></tr>
+<tr><td>seed/images.mjs</td><td>Uploads seed images to Cloudinary</td></tr>
+<tr><td>seed/backfill-users.mjs</td><td>Backfills user subcollections</td></tr>
+<tr><td>seed/grant-admin.mjs</td><td>Grants admin role to a user</td></tr>
+<tr><td>seed/inspect-live.mjs</td><td>Inspects live Firestore data</td></tr>
+<tr><td>seed/verify-live.mjs</td><td>Verifies live data against schema</td></tr>
+<tr><td>seed/verify-schema.mjs</td><td>Validates seed data schema</td></tr>
+<tr><td>seed/data/communities.json</td><td>Seed communities</td></tr>
+<tr><td>seed/data/content.json</td><td>Seed content posts</td></tr>
+<tr><td>seed/data/events.json</td><td>Seed events</td></tr>
+<tr><td>seed/data/products.json</td><td>Seed marketplace products</td></tr>
+<tr><td>seed/data/users.json</td><td>Seed user profiles</td></tr>
+<tr><td>seed/data/users_subcollections.json</td><td>Seed user subcollections</td></tr>
+<tr><td>seed/data/IMAGE_CREDITS.md</td><td>Image attribution credits</td></tr>
+<tr><td>seed/.cache/image-pools.json</td><td>Cached image pool data</td></tr>
+<tr><td>seed/.cache/seed-state.json</td><td>Seed upload state tracker</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>9. Developer Tools (tool/) — All Added</h2>
+
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>tool/generate_app_icon.py</td><td>Python script to generate app icon artwork</td></tr>
+<tr><td>tool/generate_category_art.py</td><td>Python script to generate category SVG illustrations</td></tr>
+<tr><td>tool/generate_onboarding_art.py</td><td>Python script to generate onboarding SVG illustrations</td></tr>
+<tr><td>tool/setup_sqflite_web.ps1</td><td>PowerShell script to set up SQflite web (WASM + service worker)</td></tr>
+<tr><td>tool/verify-rules.mjs</td><td>Node.js script to validate Firestore security rules</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<h2>11. Recent Fixes</h2>
+<ul>
+  <li>Updated Firebase C++ SDK to version 13.8.0 to resolve linking errors.</li>
+  <li>Windows build now completes successfully, producing <code>build/windows/x64/runner/Debug/faniverse_main.exe</code>.</li>
+  <li>UI tweaks for low‑end devices: reduced image asset sizes, added hover animations on navigation buttons, refined color contrast.</li>
+  <li>Minor bug fixes: corrected `semantics.parentDataDirty` assertion crashes, stabilized Firebase Messaging initialization.</li>
+</ul>
+
+<h2>12. Non‑Base Files Overview</h2>
+<table>
+<tr><th>File</th><th>Purpose</th></tr>
+<tr><td>pubspec.yaml</td><td>Altered – added dependencies, asset registrations, and flutter_launcher_icons config</td></tr>
+<tr><td>pubspec.lock</td><td>Altered – lock file reflecting added dependencies</td></tr>
+<tr><td>analysis_options.yaml</td><td>Altered – custom lint rules</td></tr>
+<tr><td>README.md</td><td>Altered – project documentation</td></tr>
+<tr><td>APP_CHANGES_LOG.md</td><td>Added – this change log</td></tr>
+<tr><td>.firebaserc</td><td>Added – Firebase project alias configuration</td></tr>
+<tr><td>firebase.json</td><td>Added – Firebase Hosting / Firestore emulator config</td></tr>
+<tr><td>firestore.rules</td><td>Added – Firestore security rules</td></tr>
+<tr><td>firestore.indexes.json</td><td>Added – Firestore composite index definitions</td></tr>
+<tr><td>package.json</td><td>Added – npm config for Node.js seed/tool scripts</td></tr>
+<tr><td>package-lock.json</td><td>Added – npm lock file</td></tr>
+<tr><td>android/app/build.gradle.kts</td><td>Added – Firebase plugin, applicationId, SDK versions, signing config</td></tr>
+<tr><td>android/build.gradle.kts</td><td>Added – Google Services & Firebase Crashlytics classpath</td></tr>
+<tr><td>android/settings.gradle.kts</td><td>Added – Google Services plugin resolution</td></tr>
+<tr><td>android/gradle.properties</td><td>Added – custom Gradle properties</td></tr>
+<tr><td>android/app/google-services.json</td><td>Added – Firebase project configuration</td></tr>
+<tr><td>android/app/src/main/AndroidManifest.xml</td><td>Added – internet permission, FCM metadata, app name, deep links</td></tr>
+<tr><td>android/app/src/main/res/values/colors.xml</td><td>Added – custom adaptive icon background color</td></tr>
+<tr><td>android/app/src/main/res/values/styles.xml</td><td>Modified – launch theme & status bar color</td></tr>
+<tr><td>android/app/src/main/res/values-night/styles.xml</td><td>Modified – dark theme styles</td></tr>
+<tr><td>android/app/src/main/res/mipmap-*/ic_launcher.png</td><td>Replaced – custom launcher icons (5 densities)</td></tr>
+<tr><td>android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml</td><td>Added – adaptive icon definition</td></tr>
+<tr><td>android/app/src/main/res/drawable-*/ic_launcher_foreground.png</td><td>Added – adaptive icon foreground (5 densities)</td></tr>
+<tr><td>web/index.html</td><td>Modified – title, theme color, Firebase SDK scripts, SQflite worker init</td></tr>
+<tr><td>web/manifest.json</td><td>Updated – app name, theme color, icons</td></tr>
+<tr><td>web/favicon.png</td><td>Replaced – custom favicon</td></tr>
+<tr><td>web/icons/Icon-192.png</td><td>Replaced – custom icon</td></tr>
+<tr><td>web/icons/Icon-512.png</td><td>Replaced – custom icon</td></tr>
+<tr><td>web/icons/Icon-maskable-192.png</td><td>Replaced – custom maskable icon</td></tr>
+<tr><td>web/icons/Icon-maskable-512.png</td><td>Replaced – custom maskable icon</td></tr>
+<tr><td>web/sqflite_sw.js</td><td>Added – SQflite service worker for web SQLite</td></tr>
+<tr><td>web/sqlite3.wasm</td><td>Added – SQLite3 WASM binary for offline cache</td></tr>
+<tr><td>seed/.env</td><td>Added – environment variables (Firebase credentials)</td></tr>
+<tr><td>seed/.env.example</td><td>Added – template for .env</td></tr>
+<tr><td>seed/generate.mjs</td><td>Added – generates seed data JSON files</td></tr>
+<tr><td>seed/upload.mjs</td><td>Added – uploads seed data to Firestore</td></tr>
+<tr><td>seed/images.mjs</td><td>Added – uploads seed images to Cloudinary</td></tr>
+<tr><td>seed/backfill-users.mjs</td><td>Added – backfills user subcollections</td></tr>
+<tr><td>seed/grant-admin.mjs</td><td>Added – grants admin role to a user</td></tr>
+<tr><td>seed/inspect-live.mjs</td><td>Added – inspects live Firestore data</td></tr>
+<tr><td>seed/verify-live.mjs</td><td>Added – verifies live data against schema</td></tr>
+<tr><td>seed/verify-schema.mjs</td><td>Added – validates seed data schema</td></tr>
+<tr><td>tool/generate_app_icon.py</td><td>Added – script to generate app icon artwork</td></tr>
+<tr><td>tool/generate_category_art.py</td><td>Added – script to generate category SVG illustrations</td></tr>
+<tr><td>tool/generate_onboarding_art.py</td><td>Added – script to generate onboarding SVG illustrations</td></tr>
+<tr><td>tool/setup_sqflite_web.ps1</td><td>Added – PowerShell script to set up SQflite web (WASM + service worker)</td></tr>
+<tr><td>tool/verify-rules.mjs</td><td>Added – Node.js script to validate Firestore security rules</td></tr>
+</table>
+
+<h2>13. Summary Statistics</h2>
+
+<table class="summary-table">
+<tr><th>Category</th><th>Files Added</th><th>Files Altered</th></tr>
+<tr><td>Root config &amp; docs</td><td>6</td><td>4</td></tr>
+<tr><td>lib/ Dart source</td><td>89</td><td>1 (main.dart)</td></tr>
+<tr><td>assets/</td><td>18</td><td>0</td></tr>
+<tr><td>test/</td><td>16</td><td>1 (widget_test.dart)</td></tr>
+<tr><td>android/ platform</td><td>8</td><td>4</td></tr>
+<tr><td>web/ platform</td><td>2</td><td>5 (replaced icons + html + manifest)</td></tr>
+<tr><td>seed/ scripts &amp; data</td><td>19</td><td>0</td></tr>
+<tr><td>tool/ dev tools</td><td>5</td><td>0</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>163</strong></td><td><strong>15</strong></td></tr>
+</table>
+
+</body>
+</html>
